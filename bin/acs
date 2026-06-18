@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Resolve the repo root from this script's real location (follows symlinks),
+# so `acs` works from anywhere once symlinked onto PATH.
+set -euo pipefail
+SELF="$(readlink -f "$0" 2>/dev/null || python3 -c 'import os,sys;print(os.path.realpath(sys.argv[1]))' "$0")"
+ACS_ROOT="$(cd "$(dirname "$SELF")/.." && pwd)"
+exec python3 -c "import sys; sys.path.insert(0, sys.argv.pop(1)); from acs.cli import main; raise SystemExit(main())" "$ACS_ROOT" "$@"
